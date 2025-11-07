@@ -1,0 +1,113 @@
+#Interview Question Docker
+
+###Content
+~What is Docker?
+~How containers are different from VMs?
+~What is Docker LifeCycle?
+~Docker Container
+~Difference between docker COPY and ADD
+~Difference b/w CMD and Entrypoint
+~Docker Networks
+~How to isolate networking b/w containers?
+~MultiStage build
+~Distroless Images
+~How to secure the containers?
+
+---------------------------------------------------------------------------------------------------------------------
+##What is Docker?
+>Docker is an open source technology which allows us to create containers, to package our
+ webApps.
+ (Talk about what you did with Docker.)
+------------------------------------------------------------------------------------------------------------------
+
+##How containers are different from VMs?
+>      Containers                                 |          Virtual Machines
+                                                  |  
+  Containers are packages which wrap our webApps. | VMs are virtual platforms with their own O.S. . 
+                                                  |
+  Containers are light weight and small in size.  | VMs are heavy and large in size.
+                                                  |
+  Containers usually use the host O.S.            | VMs have their own O.S. running on a hypervisor . 
+                                                  |
+  Containers are less secure due to lack of       | VMs are much more secure and have the options to be logically
+  virtual partitioning.                           | partioned.
+-----------------------------------------------------------------------------------------------------------------------
+
+##What is Docker LifeCycle?
+>User would create a Docker file with set of instructions or commands that defines a Docker image.
+ e.g. which base image to choose?, what dependencies to be installed for the application to run? etc.
+
+ Docker image acts as set of instructions to build a Docker container. It can be compared to a snapshot in a VM.
+-----------------------------------------------------------------------------------------------------------------------------------
+
+##Docker Container   
+>Docker has 3 major components 
+ Client: It is basically the Docker CLI.  
+         
+ Host: Docker Daemon gets installed.It is responsible for executing our actions.
+
+ Registry: container used to pull/push images into the Host.
+------------------------------------------------------------------------------------------------------------------------------------------------ 
+
+##Difference between docker COPY and ADD
+>Docker ADD: can copy files from the URL.
+ Docker COPY: can oly copy files from the host.
+------------------------------------------------------------------------------------------------------------------------------------------------ 
+
+##Difference b/w CMD and Entrypoint
+>CLI arguments using the Docker run command will override the arguments specified using CMD instruction.
+ 
+ Entrypoint instruction in the shell form will override additional arguments provided using CLI parameters 
+ or even through the CMD command.
+------------------------------------------------------------------------------------------------------------------------------------------------ 
+
+##Docker Networking Types
+>Types:
+ 1.Bridge: 
+
+ 2.Host:
+
+ 3.Overlay:
+
+ 4.MacVlan:
+
+ Read for more: 
+------------------------------------------------------------------------------------------------------------------------------------------------ 
+
+##How to isolate networking b/w containers?
+>We can build a seperate secure Bridge netork and host a container on it. Every other container will be hosted 
+ on the docker0 network but This network will have a seperate subnet as to the default Bridge network, so accessing
+ this container through other containers will not be possible.
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+##MultiStage build
+>MultiStage Docker Build is a process to reduce the Docker's image size considerably. This helps keeping the
+ Docker containers lightweight. It can have many steps and the final stage will create a Distroless image for us.
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+##Distroless Images
+>Distroless images are minimiltic images. They containonly our application and the required dependencies with
+ very minimum O.S. libraries. They dont contain package managers, shells or any other programs we would find on 
+ any atandard Linux distribution. 
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+##Real Time Challanges
+>Docker is a single Daemon process. If the Docker Daemon goes down the all the other applications goes down with
+it. Its a single point of faliure.
+
+>Docker Daemon runs as a root user. Which is security threat. Any process running as a root can have adverse 
+ effects. When its compromised for security reasons, it can impact other applications or containers on the host.
+
+>Resource Constraints: If we are running too many containers on a single host, we may experience issues with 
+ resource constraints. This can result in slow performance or crashes.
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+##How to secure the containers?
+>Use Distroless images, or images with minimum packages as our final image in the multi-stage build, so there is
+ a less chance of CVE or security issues.
+
+>Ensure that the networking is configured properly. Most common security issue. If required configure some 
+ custom bridge networks and assign them to isolate conatiners.
+
+>Use utilities like Sync to scan the container images. 
+-----------------------------------------------------------------------------------------------------------------------------
